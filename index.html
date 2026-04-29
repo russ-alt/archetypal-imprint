@@ -1,0 +1,1802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Archetypal Imprint — preview</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<!-- Shared engine bundle, generated from /core/ via `npm run bundle` in core/. Single source of truth. -->
+<script>
+/* Inlined from core/browser/core.bundle.js */
+/* Archetypal Imprint core engine — auto-generated. Do not edit by hand. */
+"use strict";
+var ArchetypalCore = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // src/index.ts
+  var src_exports = {};
+  __export(src_exports, {
+    ARCHETYPE_DESCRIPTIONS: () => ARCHETYPE_DESCRIPTIONS,
+    INFLUENCE_WEIGHTS: () => INFLUENCE_WEIGHTS,
+    SIGN_GIFTS: () => SIGN_GIFTS,
+    STRESS_TENDENCIES: () => STRESS_TENDENCIES,
+    TRAIT_BEHAVIOR: () => TRAIT_BEHAVIOR,
+    TRAIT_KEYS: () => TRAIT_KEYS,
+    TRAIT_LABELS: () => TRAIT_LABELS,
+    TRAIT_MATRIX: () => TRAIT_MATRIX,
+    ZODIAC_SIGNS: () => ZODIAC_SIGNS,
+    buildComparisonSet: () => buildComparisonSet,
+    buildCoreOnlySnippet: () => buildCoreOnlySnippet,
+    buildPdfHtml: () => buildPdfHtml,
+    buildRandomBlendedSnippet: () => buildRandomBlendedSnippet,
+    buildTrueBlendedSnippet: () => buildTrueBlendedSnippet,
+    calculateProfile: () => calculateProfile,
+    generateReport: () => generateReport,
+    pickRandomParents: () => pickRandomParents,
+    traitLean: () => traitLean
+  });
+
+  // src/archetypes.ts
+  var ZODIAC_SIGNS = [
+    "Aries",
+    "Taurus",
+    "Gemini",
+    "Cancer",
+    "Leo",
+    "Virgo",
+    "Libra",
+    "Scorpio",
+    "Sagittarius",
+    "Capricorn",
+    "Aquarius",
+    "Pisces"
+  ];
+  var TRAIT_KEYS = [
+    "control",
+    "emotional_intensity",
+    "risk_tolerance",
+    "conscientiousness",
+    "openness",
+    "communication",
+    "trust",
+    "dominance",
+    "freedom",
+    "conflict_style"
+  ];
+  var TRAIT_LABELS = {
+    control: "Control",
+    emotional_intensity: "Emotional Intensity",
+    risk_tolerance: "Risk Tolerance",
+    conscientiousness: "Conscientiousness",
+    openness: "Openness",
+    communication: "Communication",
+    trust: "Trust / Openness to Others",
+    dominance: "Social Dominance",
+    freedom: "Freedom-Seeking",
+    conflict_style: "Conflict Directness"
+  };
+  var TRAIT_MATRIX = {
+    Aries: {
+      control: 4,
+      emotional_intensity: 7,
+      risk_tolerance: 9,
+      conscientiousness: 5,
+      openness: 6,
+      communication: 8,
+      trust: 5,
+      dominance: 9,
+      freedom: 8,
+      conflict_style: 9
+    },
+    Taurus: {
+      control: 9,
+      emotional_intensity: 6,
+      risk_tolerance: 3,
+      conscientiousness: 8,
+      openness: 4,
+      communication: 5,
+      trust: 6,
+      dominance: 5,
+      freedom: 4,
+      conflict_style: 4
+    },
+    Gemini: {
+      control: 4,
+      emotional_intensity: 5,
+      risk_tolerance: 7,
+      conscientiousness: 4,
+      openness: 9,
+      communication: 10,
+      trust: 5,
+      dominance: 6,
+      freedom: 8,
+      conflict_style: 6
+    },
+    Cancer: {
+      control: 6,
+      emotional_intensity: 9,
+      risk_tolerance: 3,
+      conscientiousness: 7,
+      openness: 5,
+      communication: 6,
+      trust: 7,
+      dominance: 4,
+      freedom: 4,
+      conflict_style: 5
+    },
+    Leo: {
+      control: 6,
+      emotional_intensity: 8,
+      risk_tolerance: 7,
+      conscientiousness: 6,
+      openness: 7,
+      communication: 9,
+      trust: 6,
+      dominance: 10,
+      freedom: 7,
+      conflict_style: 8
+    },
+    Virgo: {
+      control: 9,
+      emotional_intensity: 5,
+      risk_tolerance: 3,
+      conscientiousness: 10,
+      openness: 6,
+      communication: 5,
+      trust: 6,
+      dominance: 4,
+      freedom: 4,
+      conflict_style: 3
+    },
+    Libra: {
+      control: 6,
+      emotional_intensity: 6,
+      risk_tolerance: 5,
+      conscientiousness: 6,
+      openness: 7,
+      communication: 8,
+      trust: 7,
+      dominance: 5,
+      freedom: 6,
+      conflict_style: 2
+    },
+    Scorpio: {
+      control: 10,
+      emotional_intensity: 10,
+      risk_tolerance: 6,
+      conscientiousness: 7,
+      openness: 6,
+      communication: 4,
+      trust: 3,
+      dominance: 9,
+      freedom: 5,
+      conflict_style: 10
+    },
+    Sagittarius: {
+      control: 3,
+      emotional_intensity: 6,
+      risk_tolerance: 10,
+      conscientiousness: 4,
+      openness: 10,
+      communication: 9,
+      trust: 7,
+      dominance: 6,
+      freedom: 10,
+      conflict_style: 7
+    },
+    Capricorn: {
+      control: 10,
+      emotional_intensity: 5,
+      risk_tolerance: 4,
+      conscientiousness: 10,
+      openness: 5,
+      communication: 4,
+      trust: 6,
+      dominance: 8,
+      freedom: 4,
+      conflict_style: 6
+    },
+    Aquarius: {
+      control: 5,
+      emotional_intensity: 4,
+      risk_tolerance: 7,
+      conscientiousness: 5,
+      openness: 10,
+      communication: 7,
+      trust: 6,
+      dominance: 6,
+      freedom: 9,
+      conflict_style: 5
+    },
+    Pisces: {
+      control: 3,
+      emotional_intensity: 10,
+      risk_tolerance: 5,
+      conscientiousness: 4,
+      openness: 9,
+      communication: 6,
+      trust: 8,
+      dominance: 3,
+      freedom: 7,
+      conflict_style: 3
+    }
+  };
+  var ARCHETYPE_DESCRIPTIONS = {
+    Aries: "bold, direct, action-first, competitive, and instinctive",
+    Taurus: "grounded, steady, protective, consistent, and resistant to unnecessary change",
+    Gemini: "curious, verbal, adaptive, mentally restless, and socially flexible",
+    Cancer: "emotionally aware, protective, memory-driven, and deeply relational",
+    Leo: "expressive, proud, loyal, creative, and energized by recognition",
+    Virgo: "analytical, precise, observant, improvement-driven, and disciplined",
+    Libra: "socially aware, diplomatic, harmony-seeking, relational, and aesthetically sensitive",
+    Scorpio: "intense, strategic, emotionally deep, guarded, and aware of power and control",
+    Sagittarius: "expansive, blunt, freedom-seeking, humorous, and philosophical",
+    Capricorn: "disciplined, responsible, strategic, achievement-oriented, and controlled",
+    Aquarius: "independent, unconventional, idea-driven, future-facing, and detached",
+    Pisces: "intuitive, imaginative, emotionally porous, compassionate, and spiritually sensitive"
+  };
+  var TRAIT_BEHAVIOR = {
+    control: {
+      high: "you seek control, structure, and strategic command over your environment",
+      low: "you are less driven by control and more willing to let life unfold"
+    },
+    emotional_intensity: {
+      high: "you process life with emotional depth and psychological force",
+      low: "you tend to keep emotional intensity at a distance or process feelings more quietly"
+    },
+    risk_tolerance: {
+      high: "you are willing to move into uncertainty when growth or freedom calls for it",
+      low: "you prefer calculated moves, predictability, and reduced uncertainty"
+    },
+    conscientiousness: {
+      high: "you carry a strong drive for precision, responsibility, and improvement",
+      low: "you may resist rigid structure when it feels limiting or uninspiring"
+    },
+    openness: {
+      high: "you are pulled toward ideas, possibilities, exploration, and wider horizons",
+      low: "you prefer what is proven, grounded, and familiar before opening to new possibilities"
+    },
+    communication: {
+      high: "you express yourself strongly and often process life through words",
+      low: "you may reveal yourself selectively and communicate more carefully"
+    },
+    trust: {
+      high: "you can be open-hearted and receptive when you feel safe",
+      low: "your trust is selective, earned slowly, and shaped by experience"
+    },
+    dominance: {
+      high: "you are comfortable taking space, leading, or asserting yourself when the moment demands it",
+      low: "you may prefer influence through observation, service, support, or subtle guidance"
+    },
+    freedom: {
+      high: "you need room to move, explore, and define life on your own terms",
+      low: "you may feel safer with stability, routine, and clearly defined expectations"
+    },
+    conflict_style: {
+      high: "you are more direct in conflict and less willing to avoid uncomfortable truth",
+      low: "you may avoid conflict, soften confrontation, or try to preserve peace"
+    }
+  };
+  var STRESS_TENDENCIES = {
+    Aries: "reacting quickly, becoming impatient, or pushing too hard",
+    Taurus: "digging in, resisting change, or becoming overly fixed",
+    Gemini: "overthinking, scattering attention, or talking around the deeper issue",
+    Cancer: "withdrawing emotionally, protecting yourself, or holding onto the past",
+    Leo: "needing validation, becoming prideful, or taking things personally",
+    Virgo: "overanalyzing, criticizing, or trying to fix everything",
+    Libra: "avoiding conflict, people-pleasing, or delaying hard decisions",
+    Scorpio: "becoming guarded, controlling, suspicious, or emotionally intense",
+    Sagittarius: "escaping, deflecting with humor, or chasing freedom too quickly",
+    Capricorn: "tightening control, becoming overly responsible, or suppressing emotion",
+    Aquarius: "detaching, intellectualizing, or distancing from emotional complexity",
+    Pisces: "absorbing too much, retreating, or blurring boundaries"
+  };
+  var SIGN_GIFTS = {
+    Aries: "courage and momentum",
+    Taurus: "stability and endurance",
+    Gemini: "adaptability and communication",
+    Cancer: "emotional memory and protection",
+    Leo: "presence and creative confidence",
+    Virgo: "precision and discernment",
+    Libra: "balance and relational intelligence",
+    Scorpio: "depth and strategic perception",
+    Sagittarius: "vision and expansion",
+    Capricorn: "discipline and long-range strategy",
+    Aquarius: "originality and future-focused thinking",
+    Pisces: "empathy and imagination"
+  };
+  var INFLUENCE_WEIGHTS = {
+    father: { father: 0.7, mother: 0.3, label: "Mostly father / masculine caregiver" },
+    equal: { father: 0.5, mother: 0.5, label: "Both about equally" },
+    mother: { father: 0.3, mother: 0.7, label: "Mostly mother / feminine caregiver" }
+  };
+
+  // src/calculateProfile.ts
+  var round1 = (n) => Math.round(n * 10) / 10;
+  function calculateProfile(input) {
+    const { coreSign, fatherSign, motherSign, fatherWeight } = input;
+    const fW = Math.max(0, Math.min(1, fatherWeight));
+    const mW = 1 - fW;
+    const core = TRAIT_MATRIX[coreSign];
+    const father = TRAIT_MATRIX[fatherSign];
+    const mother = TRAIT_MATRIX[motherSign];
+    const finalScores = {};
+    const displacements = [];
+    for (const trait of TRAIT_KEYS) {
+      const final = round1(
+        (core[trait] + father[trait] * fW + mother[trait] * mW) / 2
+      );
+      finalScores[trait] = final;
+      displacements.push({
+        trait,
+        core: core[trait],
+        final,
+        delta: round1(final - core[trait])
+      });
+    }
+    const sortedByFinalDesc = [...TRAIT_KEYS].sort(
+      (a, b) => finalScores[b] - finalScores[a]
+    );
+    const topTraits = sortedByFinalDesc.slice(0, 3);
+    const bottomTraits = [...sortedByFinalDesc].reverse().slice(0, 2);
+    displacements.sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
+    return {
+      input,
+      fatherWeight: fW,
+      motherWeight: mW,
+      finalScores,
+      topTraits,
+      bottomTraits,
+      displacements
+    };
+  }
+
+  // src/copyEngine.ts
+  var HIGH_THRESHOLD = 6.5;
+  var LOW_THRESHOLD = 4.5;
+  var traitDirection = (score) => {
+    if (score > HIGH_THRESHOLD) return "high";
+    if (score < LOW_THRESHOLD) return "low";
+    return "mid";
+  };
+  var traitPhrase = (trait, score) => {
+    const dir = traitDirection(score);
+    if (dir === "low") return TRAIT_BEHAVIOR[trait].low;
+    return TRAIT_BEHAVIOR[trait].high;
+  };
+  var TENSION_PAIRS = [
+    {
+      core: "control",
+      imprint: "freedom",
+      label: "control vs freedom",
+      text: "wanting structure and command, while also craving room to move"
+    },
+    {
+      core: "conscientiousness",
+      imprint: "emotional_intensity",
+      label: "logic vs emotion",
+      text: "leading with logic and precision, while also carrying real emotional weight"
+    },
+    {
+      core: "conscientiousness",
+      imprint: "risk_tolerance",
+      label: "analysis vs action",
+      text: "wanting to analyze before acting, while also being pulled toward bold moves"
+    },
+    {
+      core: "trust",
+      imprint: "communication",
+      label: "privacy vs expression",
+      text: "guarding what is private, while also being shaped to express and articulate"
+    },
+    {
+      core: "control",
+      imprint: "risk_tolerance",
+      label: "safety vs risk",
+      text: "preferring safety and predictability, while also being trained to take chances"
+    },
+    {
+      core: "conflict_style",
+      imprint: "conflict_style",
+      label: "peace vs confrontation",
+      text: "wanting to keep the peace, while also having learned how to confront"
+    },
+    {
+      core: "conscientiousness",
+      imprint: "openness",
+      label: "structure vs expansion",
+      text: "wanting tidy structure, while also being drawn toward exploration and ideas"
+    },
+    {
+      core: "trust",
+      imprint: "trust",
+      label: "trust vs guardedness",
+      text: "wanting to open up, while also instinctively protecting yourself"
+    }
+  ];
+  var pickTension = (profile) => {
+    const lookup = new Map(profile.displacements.map((d) => [d.trait, d]));
+    let best = null;
+    for (const pair of TENSION_PAIRS) {
+      const a = lookup.get(pair.core);
+      const b = lookup.get(pair.imprint);
+      if (!a || !b) continue;
+      const magnitude = Math.abs(a.delta) + Math.abs(b.delta);
+      if (!best || magnitude > best.magnitude) best = { pair, magnitude };
+    }
+    return best?.pair ?? TENSION_PAIRS[0];
+  };
+  var TRAIT_WITTY = {
+    control: "control",
+    emotional_intensity: "intensity",
+    risk_tolerance: "risk appetite",
+    conscientiousness: "discipline",
+    openness: "curiosity",
+    communication: "voice",
+    trust: "guard",
+    dominance: "presence",
+    freedom: "wanderlust",
+    conflict_style: "edge"
+  };
+  function dominantImprint(profile) {
+    const { input, fatherWeight, motherWeight } = profile;
+    const coreScores = TRAIT_MATRIX[input.coreSign];
+    const fatherScores = TRAIT_MATRIX[input.fatherSign];
+    const motherScores = TRAIT_MATRIX[input.motherSign];
+    const top = profile.displacements[0];
+    const direction = top.delta >= 0 ? 1 : -1;
+    const fContribution = direction * (fatherScores[top.trait] - coreScores[top.trait]) * fatherWeight;
+    const mContribution = direction * (motherScores[top.trait] - coreScores[top.trait]) * motherWeight;
+    const parent = fContribution >= mContribution ? "father" : "mother";
+    return {
+      parent,
+      parentSign: parent === "father" ? input.fatherSign : input.motherSign,
+      trait: top.trait,
+      delta: top.delta
+    };
+  }
+  function buildShareVariations(profile) {
+    const { coreSign, fatherSign, motherSign } = profile.input;
+    const classicDisplay = `Nature gave me ${coreSign}.
+Nurture gave me ${fatherSign} and ${motherSign}.
+
+I am not just my sign.
+I am my sign, raised by theirs.`;
+    const classicShare = `Nature gave me ${coreSign}. Nurture gave me ${fatherSign} and ${motherSign}. I am not just my sign. I am my sign, raised by theirs.`;
+    const shortDisplay = `Nature nurtured me.
+${coreSign}, raised by ${fatherSign} and ${motherSign}.`;
+    const shortShare = `Nature nurtured me \u2014 ${coreSign}, raised by ${fatherSign} and ${motherSign}.`;
+    const dom = dominantImprint(profile);
+    const traitWord = TRAIT_WITTY[dom.trait];
+    const parentWord = dom.parent === "father" ? "father's" : "mother's";
+    const wittyDisplay = `I'm a ${coreSign},
+but with my ${parentWord} ${dom.parentSign} ${traitWord}.`;
+    const wittyShare = `I'm a ${coreSign}, but with my ${parentWord} ${dom.parentSign} ${traitWord}.`;
+    const trinityDisplay = `Born ${coreSign}.
+Shaped by ${fatherSign}.
+Stretched by ${motherSign}.`;
+    const trinityShare = `Born ${coreSign}. Shaped by ${fatherSign}. Stretched by ${motherSign}.`;
+    return [
+      { id: "classic", label: "Classic", display: classicDisplay, shareText: classicShare },
+      { id: "short", label: "Short", display: shortDisplay, shareText: shortShare },
+      { id: "witty", label: "Witty", display: wittyDisplay, shareText: wittyShare },
+      { id: "trinity", label: "Trinity", display: trinityDisplay, shareText: trinityShare }
+    ];
+  }
+  var closing = "This does not mean something is wrong with you. It means your system has multiple learned survival strategies available at once.";
+  function buildShadowBody(coreSign, fatherSign, motherSign) {
+    const cs = STRESS_TENDENCIES[coreSign];
+    const fs = STRESS_TENDENCIES[fatherSign];
+    const ms = STRESS_TENDENCIES[motherSign];
+    const allThreeSame = coreSign === fatherSign && fatherSign === motherSign;
+    const coreEqFather = coreSign === fatherSign && fatherSign !== motherSign;
+    const coreEqMother = coreSign === motherSign && fatherSign !== motherSign;
+    const parentsSame = fatherSign === motherSign && coreSign !== fatherSign;
+    if (allThreeSame) {
+      return `Under stress, this blend may become exaggerated. With ${coreSign} across all three roles \u2014 your core nature and both parental imprints \u2014 every input pushes the same stress response: ${cs}. Without a counterweight from a different archetype, that pattern can dominate when you're stretched thin.
+
+${closing}`;
+    }
+    if (coreEqFather) {
+      return `Under stress, this blend may become exaggerated. Your core nature and your father imprint share the same ${coreSign} pattern, which doubles down on ${cs} when pressure mounts. Your mother imprint adds a different stress response: ${ms}.
+
+${closing}`;
+    }
+    if (coreEqMother) {
+      return `Under stress, this blend may become exaggerated. Your core nature and your mother imprint share the same ${coreSign} pattern, which doubles down on ${cs} when pressure mounts. Your father imprint adds a different stress response: ${fs}.
+
+${closing}`;
+    }
+    if (parentsSame) {
+      return `Under stress, this blend may become exaggerated. Your core sign may respond by ${cs}. Both parental imprints share the same ${fatherSign} pattern and reinforce a second response: ${fs}.
+
+${closing}`;
+    }
+    return `Under stress, this blend may become exaggerated. Your core sign may respond by ${cs}. Your father imprint may add ${fs}. Your mother imprint may add ${ms}.
+
+${closing}`;
+  }
+  function buildPowerBody(coreSign, fatherSign, motherSign) {
+    const cg = SIGN_GIFTS[coreSign];
+    const fg = SIGN_GIFTS[fatherSign];
+    const mg = SIGN_GIFTS[motherSign];
+    const allThreeSame = coreSign === fatherSign && fatherSign === motherSign;
+    const coreEqFather = coreSign === fatherSign && fatherSign !== motherSign;
+    const coreEqMother = coreSign === motherSign && fatherSign !== motherSign;
+    const parentsSame = fatherSign === motherSign && coreSign !== fatherSign;
+    if (allThreeSame) {
+      return `Your power pattern is unusually concentrated. With ${coreSign} as your core nature and both parental imprints, every input points the same direction. Your strength is a deeply doubled-down ${cg} \u2014 clarity and consistency that few mixed blends carry, with the tradeoff that you may lack the natural counterweight a different archetype would provide.`;
+    }
+    if (coreEqFather) {
+      return `Your power pattern is shaped by overlap and counterweight.
+
+Your ${coreSign} core gives you ${cg} \u2014 and your father imprint reinforces the same archetype, sharpening that strength.
+Your ${motherSign} mother imprint adds ${mg}.
+
+Together, this gives you a concentrated form of ${cg} balanced by ${mg} \u2014 a blend that amplifies your core while keeping a counterweight.`;
+    }
+    if (coreEqMother) {
+      return `Your power pattern is shaped by overlap and counterweight.
+
+Your ${coreSign} core gives you ${cg} \u2014 and your mother imprint reinforces the same archetype, sharpening that strength.
+Your ${fatherSign} father imprint adds ${fg}.
+
+Together, this gives you a concentrated form of ${cg} balanced by ${fg} \u2014 a blend that amplifies your core while keeping a counterweight.`;
+    }
+    if (parentsSame) {
+      return `Your power pattern is shaped by a single parental archetype reinforced from both sides.
+
+Your ${coreSign} core gives you ${cg}.
+Both your father and mother imprints share the same ${fatherSign} pattern, doubling up on ${fg}.
+
+Together, this gives you ${cg} consistently shaped by ${fg} \u2014 a blend with strong unidirectional shaping from your upbringing.`;
+    }
+    return `Your power pattern is the integration of all three influences.
+
+Your ${coreSign} gives you ${cg}.
+Your ${fatherSign} imprint adds ${fg}.
+Your ${motherSign} imprint adds ${mg}.
+
+Together, this gives you the ability to combine ${cg} with the ${fg} of your father imprint and the ${mg} of your mother imprint \u2014 a rare blend most people in your sign alone do not carry.`;
+  }
+  function generateReport(profile) {
+    const { coreSign, fatherSign, motherSign } = profile.input;
+    const top = profile.topTraits;
+    const identity = `I am ${coreSign}, raised by ${fatherSign} and ${motherSign}.`;
+    const natureVsNurture = "Nature gave you your core identity. Nurture shaped how it expresses itself.\n\nYou are not just your sign \u2014 you are your sign filtered through the personalities, patterns, and emotional climate that raised you.";
+    const sections = [];
+    sections.push({
+      id: "core-nature",
+      title: "Your core nature",
+      body: `Your core nature is ${coreSign}: ${ARCHETYPE_DESCRIPTIONS[coreSign]}. This is the part of you that tends to show up before conditioning, pressure, or adaptation enters the picture.`
+    });
+    sections.push({
+      id: "father-imprint",
+      title: "Father imprint",
+      body: `Your father imprint carries ${fatherSign} energy: ${ARCHETYPE_DESCRIPTIONS[fatherSign]}. In this model, that influence represents one of the ways nurture shaped your instincts, reactions, boundaries, and worldview.`
+    });
+    sections.push({
+      id: "mother-imprint",
+      title: "Mother imprint",
+      body: `Your mother imprint carries ${motherSign} energy: ${ARCHETYPE_DESCRIPTIONS[motherSign]}. This influence adds another layer to how you learned connection, expression, safety, freedom, or emotional response.`
+    });
+    const t1 = top[0];
+    const t2 = top[1];
+    const t3 = top[2];
+    const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+    sections.push({
+      id: "blended-personality",
+      title: "Your blended personality",
+      body: `Your strongest expressed traits are ${TRAIT_LABELS[t1]}, ${TRAIT_LABELS[t2]}, and ${TRAIT_LABELS[t3]}.
+
+${cap(traitPhrase(t1, profile.finalScores[t1]))}. ${cap(traitPhrase(t2, profile.finalScores[t2]))}. ${cap(traitPhrase(t3, profile.finalScores[t3]))}.
+
+The result is a personality that does not fit into a single archetype. You are a blend: your core nature gives you a starting pattern, but your upbringing changes how that pattern moves through the world.`
+    });
+    const bigDisp = profile.displacements.filter((d) => Math.abs(d.delta) >= 0.6).slice(0, 3);
+    const dispListSource = bigDisp.length ? bigDisp : profile.displacements.slice(0, 2);
+    const dispList = dispListSource.map((d) => `${TRAIT_LABELS[d.trait]} (${d.delta > 0 ? "+" : ""}${d.delta})`).join(", ");
+    sections.push({
+      id: "comfort-displacement",
+      title: "Comfort zone displacement",
+      body: `Your natural comfort zone as a ${coreSign} may lean toward ${ARCHETYPE_DESCRIPTIONS[coreSign]}.
+
+But your upbringing appears to have shifted your expression around ${dispList}.
+
+This can make you feel different from the standard description of your sign. The difference is not contradiction \u2014 it is evidence of adaptation. You became more than your core pattern because you were shaped by other patterns.`
+    });
+    const tension = pickTension(profile);
+    sections.push({
+      id: "internal-tension",
+      title: "Internal tension",
+      body: `The tension in your imprint comes from the difference between what your core nature seeks and what your nurture taught you to handle.
+
+In your case, this often shows up as ${tension.text}.
+
+That push-pull is not a contradiction \u2014 it is the negotiation your expressed self has to run every day.`
+    });
+    sections.push({
+      id: "shadow-pattern",
+      title: "Shadow pattern under stress",
+      body: buildShadowBody(coreSign, fatherSign, motherSign)
+    });
+    sections.push({
+      id: "power-pattern",
+      title: "Your power pattern",
+      body: buildPowerBody(coreSign, fatherSign, motherSign)
+    });
+    sections.push({
+      id: "why-this-feels-true",
+      title: "Why this feels true",
+      body: `This model resonates because you were not raised in isolation. You adapted to the personalities around you.
+
+You may have been born with one pattern, but you learned inside another pattern. Your expressed self is the negotiation between the two.
+
+This is not contradiction. It is integration.`
+    });
+    const shareVariations = buildShareVariations(profile);
+    const classic = shareVariations[0];
+    return {
+      identity,
+      natureVsNurture,
+      sections,
+      viralLine: classic.display,
+      shareLineOneLine: classic.shareText,
+      shareVariations
+    };
+  }
+  var traitLean = (score) => {
+    const d = traitDirection(score);
+    return d === "mid" ? "balanced" : d;
+  };
+
+  // src/buildPdfHtml.ts
+  var escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => {
+    switch (c) {
+      case "&":
+        return "&amp;";
+      case "<":
+        return "&lt;";
+      case ">":
+        return "&gt;";
+      case '"':
+        return "&quot;";
+      case "'":
+        return "&#39;";
+      default:
+        return c;
+    }
+  });
+  var PDF_CSS = `
+  .pdf-doc {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    width: 794px;
+    background: #FFFFFF;
+    color: #0F172A;
+    box-sizing: border-box;
+  }
+  .pdf-doc * { box-sizing: border-box; }
+
+  .pdf-page { padding: 64px 72px; min-height: 1080px; page-break-after: always; }
+  .pdf-page-last { padding: 64px 72px; }
+
+  /* Cover */
+  .pdf-cover { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 1080px; }
+  .pdf-eyebrow {
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.28em;
+    color: #B8943C; margin: 0 0 36px;
+  }
+  .pdf-cover-h1 {
+    font-family: ui-serif, Georgia, "Times New Roman", serif;
+    font-size: 46px; line-height: 1.08; margin: 0; letter-spacing: -0.01em;
+    color: #0F172A; max-width: 600px; font-weight: 600;
+  }
+  .pdf-cover-rule { width: 64px; height: 1px; background: #B8943C; margin: 32px auto; }
+  .pdf-cover-sub {
+    font-family: ui-serif, Georgia, serif;
+    font-size: 16px; line-height: 1.65; color: #475569;
+    font-style: italic; margin: 0 auto; max-width: 480px;
+  }
+  .pdf-blend-row {
+    display: flex; gap: 12px; justify-content: center; margin-top: 44px; flex-wrap: wrap;
+  }
+  .pdf-blend-pill {
+    border: 1px solid #E2E8F0; border-radius: 9999px;
+    padding: 8px 16px; font-size: 12px; font-weight: 500;
+  }
+  .pdf-pill-masc { color: #5C7AA8; border-color: rgba(92,122,168,0.4); }
+  .pdf-pill-fem { color: #C77B8E; border-color: rgba(199,123,142,0.4); }
+  .pdf-cover-meta {
+    font-size: 10px; color: #94A3B8;
+    text-transform: uppercase; letter-spacing: 0.22em; margin-top: 56px;
+  }
+
+  /* Sections */
+  .pdf-section {
+    padding: 28px 72px; page-break-inside: avoid;
+  }
+  .pdf-section h2 {
+    font-family: ui-serif, Georgia, serif;
+    font-size: 22px; line-height: 1.2; color: #0F172A;
+    margin: 0 0 14px; font-weight: 600;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .pdf-section h2::before {
+    content: ""; display: inline-block;
+    width: 3px; height: 18px; background: #B8943C; flex-shrink: 0;
+  }
+  .pdf-section p {
+    font-size: 13.5px; line-height: 1.7; color: #1E293B;
+    white-space: pre-line; margin: 0;
+  }
+
+  /* Trait bars */
+  .pdf-bar-legend {
+    font-size: 11px; color: #94A3B8; margin: 0 0 18px;
+  }
+  .pdf-bars { display: flex; flex-direction: column; gap: 12px; }
+  .pdf-bar { display: flex; flex-direction: column; gap: 5px; }
+  .pdf-bar-label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 12px; color: #1E293B;
+  }
+  .pdf-bar-label .num { color: #94A3B8; font-variant-numeric: tabular-nums; }
+  .pdf-bar-track {
+    height: 7px; background: #E2E8F0;
+    border-radius: 9999px; position: relative; overflow: hidden;
+  }
+  .pdf-bar-fill {
+    height: 100%; border-radius: 9999px;
+    background: linear-gradient(90deg, #5C7AA8 0%, #C77B8E 100%);
+  }
+  .pdf-bar-tick {
+    position: absolute; top: -3px; width: 2px; height: 13px;
+    background: #475569; border-radius: 1px; transform: translateX(-50%);
+  }
+
+  /* Top / bottom pills */
+  .pdf-pills {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px;
+  }
+  .pdf-pill {
+    border: 1px solid #E2E8F0; border-radius: 12px; padding: 12px 14px;
+  }
+  .pdf-pill-eyebrow {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em;
+    margin: 0 0 4px; font-weight: 600;
+  }
+  .pdf-pill-eyebrow.gold { color: #B8943C; }
+  .pdf-pill-eyebrow.violet { color: #8B5CF6; }
+  .pdf-pill p { font-size: 12.5px; color: #0F172A; }
+
+  /* Share variations */
+  .pdf-share-block {
+    border: 1px solid #E2E8F0; border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 12px;
+  }
+  .pdf-share-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em;
+    color: #B8943C; margin: 0 0 10px; font-weight: 600;
+  }
+  .pdf-share-text {
+    font-family: ui-serif, Georgia, serif;
+    font-size: 16px; line-height: 1.45; color: #0F172A;
+    margin: 0; white-space: pre-line;
+  }
+
+  .pdf-footer {
+    text-align: center; font-size: 10px; color: #94A3B8;
+    text-transform: uppercase; letter-spacing: 0.22em;
+    padding: 36px 72px 56px;
+    border-top: 1px solid #E2E8F0; margin-top: 24px;
+  }
+  .pdf-disclaimer {
+    text-align: center; font-size: 10px; color: #94A3B8;
+    padding: 0 72px 12px; line-height: 1.5; font-style: italic;
+  }
+`;
+  function buildPdfHtml(profile, report) {
+    const { coreSign, fatherSign, motherSign } = profile.input;
+    const fp = Math.round(profile.fatherWeight * 100);
+    const mp = 100 - fp;
+    const dateStr = (/* @__PURE__ */ new Date()).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+    const barsHtml = TRAIT_KEYS.map((t) => {
+      const score = profile.finalScores[t];
+      const corePct = TRAIT_MATRIX[coreSign][t] / 10 * 100;
+      const pct = score / 10 * 100;
+      return `
+      <div class="pdf-bar">
+        <div class="pdf-bar-label"><span>${escapeHtml(TRAIT_LABELS[t])}</span><span class="num">${score.toFixed(1)}</span></div>
+        <div class="pdf-bar-track">
+          <div class="pdf-bar-fill" style="width:${pct}%"></div>
+          <div class="pdf-bar-tick" style="left:${corePct}%"></div>
+        </div>
+      </div>`;
+    }).join("");
+    const sectionsHtml = report.sections.map(
+      (s) => `
+    <section class="pdf-section">
+      <h2>${escapeHtml(s.title)}</h2>
+      <p>${escapeHtml(s.body)}</p>
+    </section>`
+    ).join("");
+    const shareHtml = report.shareVariations.map(
+      (v) => `
+    <div class="pdf-share-block">
+      <p class="pdf-share-label">${escapeHtml(v.label)}</p>
+      <p class="pdf-share-text">${escapeHtml(v.display)}</p>
+    </div>`
+    ).join("");
+    return `
+    <div class="pdf-doc">
+      <style>${PDF_CSS}</style>
+
+      <!-- Cover -->
+      <section class="pdf-cover pdf-page">
+        <p class="pdf-eyebrow">Archetypal Imprint</p>
+        <h1 class="pdf-cover-h1">${escapeHtml(report.identity)}</h1>
+        <div class="pdf-cover-rule"></div>
+        <p class="pdf-cover-sub">Nature gave you your core identity. Nurture shaped how it expresses itself.</p>
+        <div class="pdf-blend-row">
+          <span class="pdf-blend-pill pdf-pill-masc">${fp}% Father \xB7 ${escapeHtml(fatherSign)}</span>
+          <span class="pdf-blend-pill pdf-pill-fem">${mp}% Mother \xB7 ${escapeHtml(motherSign)}</span>
+        </div>
+        <p class="pdf-cover-meta">Generated ${escapeHtml(dateStr)}</p>
+      </section>
+
+      <!-- Trait expression -->
+      <section class="pdf-section pdf-page">
+        <h2>Trait expression</h2>
+        <p class="pdf-bar-legend">Bar = expressed score \xB7 tick = your ${escapeHtml(coreSign)} core baseline.</p>
+        <div class="pdf-bars">${barsHtml}</div>
+        <div class="pdf-pills">
+          <div class="pdf-pill">
+            <p class="pdf-pill-eyebrow gold">Top 3 expressed</p>
+            <p>${profile.topTraits.map((t) => escapeHtml(TRAIT_LABELS[t])).join(" \xB7 ")}</p>
+          </div>
+          <div class="pdf-pill">
+            <p class="pdf-pill-eyebrow violet">Bottom 2 expressed</p>
+            <p>${profile.bottomTraits.map((t) => escapeHtml(TRAIT_LABELS[t])).join(" \xB7 ")}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Report sections C\u2013K -->
+      ${sectionsHtml}
+
+      <!-- Share variations -->
+      <section class="pdf-section">
+        <h2>Share your imprint</h2>
+        ${shareHtml}
+      </section>
+
+      <p class="pdf-disclaimer">
+        Archetypal Imprint is a symbolic personality reflection tool. It is not a clinical or diagnostic instrument.
+      </p>
+      <footer class="pdf-footer">
+        Archetypal Imprint \xB7 ${escapeHtml(coreSign)} raised by ${escapeHtml(fatherSign)} &amp; ${escapeHtml(motherSign)}
+      </footer>
+    </div>
+  `;
+  }
+
+  // src/researchVariants.ts
+  var round12 = (n) => Math.round(n * 10) / 10;
+  function dominantTrait(scores) {
+    let best = "control";
+    for (const t of Object.keys(scores)) {
+      const distFromMid = Math.abs(scores[t] - 5.5);
+      const bestDist = Math.abs(scores[best] - 5.5);
+      if (distFromMid > bestDist) best = t;
+    }
+    return {
+      trait: best,
+      score: scores[best],
+      direction: scores[best] >= 5.5 ? "high" : "low"
+    };
+  }
+  function biggestDisplacement(profile) {
+    return profile.displacements[0];
+  }
+  function buildCoreOnlySnippet(coreSign) {
+    const scores = TRAIT_MATRIX[coreSign];
+    const dom = dominantTrait(scores);
+    const phrase = TRAIT_BEHAVIOR[dom.trait][dom.direction];
+    const body = `Your sign is ${coreSign}: ${ARCHETYPE_DESCRIPTIONS[coreSign]}.
+
+At the core of this archetype, ${phrase}. The classic ${coreSign} pattern leans on ${SIGN_GIFTS[coreSign]} as its main strength, and tends toward ${STRESS_TENDENCIES[coreSign]} when stressed.
+
+This is a description of who you are by birth archetype \u2014 your starting pattern before any other influence enters the picture.`;
+    return {
+      type: "core_only",
+      body,
+      meta: { coreSign }
+    };
+  }
+  function buildBlendedSnippetFrom(type, coreSign, fatherSign, motherSign, fatherWeight) {
+    const profile = calculateProfile({
+      coreSign,
+      fatherSign,
+      motherSign,
+      fatherWeight
+    });
+    const top = profile.topTraits[0];
+    const second = profile.topTraits[1];
+    const disp = biggestDisplacement(profile);
+    const dispDir = disp.delta >= 0 ? "stronger" : "softer";
+    const dispWord = TRAIT_LABELS[disp.trait].toLowerCase();
+    const body = `You are ${coreSign}, raised by ${fatherSign} and ${motherSign}.
+
+In this blend, your strongest expressed traits are ${TRAIT_LABELS[top]} and ${TRAIT_LABELS[second]}. Your ${coreSign} starting pattern is reshaped by ${SIGN_GIFTS[fatherSign]} from your father imprint and ${SIGN_GIFTS[motherSign]} from your mother imprint.
+
+Compared to a typical ${coreSign}, this upbringing pulls you toward ${dispDir} ${dispWord}, which can make you feel different from the standard description of your sign \u2014 not in conflict with it, but adapted by it.`;
+    return {
+      type,
+      body,
+      meta: {
+        coreSign,
+        fatherSign,
+        motherSign,
+        fatherWeight,
+        motherWeight: round12(1 - fatherWeight)
+      }
+    };
+  }
+  function buildTrueBlendedSnippet(coreSign, fatherSign, motherSign, fatherWeight) {
+    return buildBlendedSnippetFrom("true_blended", coreSign, fatherSign, motherSign, fatherWeight);
+  }
+  function pickRandomParents(excludeFather, excludeMother, rng = Math.random) {
+    const pool = ZODIAC_SIGNS.filter(
+      (s) => s !== excludeFather && s !== excludeMother
+    );
+    const shuffled = [...pool];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return { fatherSign: shuffled[0], motherSign: shuffled[1] };
+  }
+  function buildRandomBlendedSnippet(coreSign, actualFather, actualMother, fatherWeight, rng = Math.random) {
+    const { fatherSign, motherSign } = pickRandomParents(actualFather, actualMother, rng);
+    return buildBlendedSnippetFrom("random_blended", coreSign, fatherSign, motherSign, fatherWeight);
+  }
+  function shuffle(items, rng = Math.random) {
+    const out = [...items];
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+  function buildComparisonSet(input) {
+    const { coreSign, fatherSign, motherSign, fatherWeight, rng = Math.random } = input;
+    const byType = {
+      core_only: buildCoreOnlySnippet(coreSign),
+      true_blended: buildTrueBlendedSnippet(coreSign, fatherSign, motherSign, fatherWeight),
+      random_blended: buildRandomBlendedSnippet(
+        coreSign,
+        fatherSign,
+        motherSign,
+        fatherWeight,
+        rng
+      )
+    };
+    const order = shuffle(
+      ["core_only", "true_blended", "random_blended"],
+      rng
+    );
+    const asPresented = order.map((type, i) => ({
+      label: ["Profile A", "Profile B", "Profile C"][i],
+      snippet: byType[type]
+    }));
+    return { byType, order, asPresented };
+  }
+  return __toCommonJS(src_exports);
+})();
+
+</script>
+<style>
+  :root {
+    --bg: #0F172A;
+    --bg-deep: #0B1120;
+    --card: #F8FAFC;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --gold: #D6B56D;
+    --gold-soft: #E8CE96;
+    --violet: #8B5CF6;
+    --violet-soft: #A78BFA;
+    --masc: #5C7AA8;       /* Father — steel blue */
+    --masc-soft: #8DA8C8;
+    --fem: #C77B8E;        /* Mother — dusty rose */
+    --fem-soft: #E0A2B0;
+    --border: rgba(148,163,184,0.18);
+    --bar-track: rgba(148,163,184,0.18);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 800px at 20% -10%, rgba(139,92,246,0.10), transparent 60%),
+      radial-gradient(1000px 700px at 100% 0%, rgba(214,181,109,0.07), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+  @media (min-width: 640px) { .wrap { padding: 80px 32px; } }
+
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.22em; font-size: 11px; color: var(--gold); margin: 0 0 18px; text-align: center; }
+  .h1 { font-family: ui-serif, Georgia, "Times New Roman", serif; font-size: 40px; line-height: 1.05; text-align: center; margin: 0; letter-spacing: -0.01em; }
+  @media (min-width: 640px) { .h1 { font-size: 60px; } }
+  .sub { color: var(--muted); text-align: center; max-width: 560px; margin: 18px auto 8px; font-size: 17px; }
+  .disclaimer { color: rgba(148,163,184,0.8); text-align: center; font-size: 12px; margin-top: 6px; }
+
+  .card-dark {
+    background: rgba(15,23,42,0.6);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    margin-top: 22px;
+    backdrop-filter: blur(8px);
+  }
+  @media (min-width: 640px) { .card-dark { padding: 32px; } }
+  .card-light {
+    background: var(--card);
+    color: #0F172A;
+    border-radius: 20px;
+    padding: 24px;
+    margin-top: 22px;
+    box-shadow: 0 10px 30px -12px rgba(2,6,23,0.6);
+  }
+  @media (min-width: 640px) { .card-light { padding: 32px; } }
+
+  .section-title { font-size: 18px; font-weight: 600; margin: 0 0 8px; }
+  .section-sub { color: var(--muted); font-size: 14px; margin: 0 0 22px; }
+
+  .grid {
+    display: grid; gap: 14px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+  select {
+    width: 100%;
+    background: rgba(15,23,42,0.7);
+    color: var(--text);
+    border: 1px solid rgba(148,163,184,0.25);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 15px;
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%2394A3B8' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M5.5 7.5L10 12l4.5-4.5'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 14px;
+  }
+  select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(214,181,109,0.18); }
+
+  .identity { border-top: 1px solid var(--border); margin-top: 28px; padding-top: 18px; }
+  .ident-eyebrow { text-transform: uppercase; letter-spacing: 0.18em; font-size: 11px; color: var(--muted); margin: 0 0 8px; }
+  .ident-statement { font-family: ui-serif, Georgia, serif; font-size: 22px; margin: 0; }
+  @media (min-width: 640px) { .ident-statement { font-size: 26px; } }
+  .ident-statement .core { color: var(--gold); }
+  .ident-statement .imprint { color: var(--masc-soft); }
+  .ident-statement #ident-mother { color: var(--fem-soft); }
+
+  .actions { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+  @media (min-width: 640px) { .actions { flex-direction: row; align-items: center; } }
+  .btn-primary {
+    background: var(--gold); color: #0F172A; border: 0; cursor: pointer;
+    border-radius: 9999px; padding: 14px 22px; font-weight: 600; font-size: 15px; letter-spacing: 0.01em;
+    transition: transform 150ms ease, filter 150ms ease;
+  }
+  .btn-primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .btn-ghost {
+    background: transparent; color: var(--text); border: 1px solid rgba(148,163,184,0.3); cursor: pointer;
+    border-radius: 9999px; padding: 10px 18px; font-weight: 500; font-size: 14px;
+  }
+  .btn-ghost:hover { background: rgba(148,163,184,0.08); }
+  .btn-light {
+    background: transparent; color: #0F172A; border: 1px solid rgba(15,23,42,0.15); cursor: pointer;
+    border-radius: 9999px; padding: 10px 18px; font-weight: 500; font-size: 14px;
+  }
+  .btn-light:hover { background: rgba(15,23,42,0.05); }
+  .btn-pdf {
+    background: #0F172A; color: #F8FAFC; border: 0; cursor: pointer;
+    border-radius: 9999px; padding: 11px 20px; font-weight: 600; font-size: 14px;
+    transition: filter 150ms ease, transform 150ms ease;
+  }
+  .btn-pdf:hover { filter: brightness(1.15); transform: translateY(-1px); }
+  .btn-pdf:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .report-header { text-align: center; margin: 56px 0 24px; }
+  .report-h2 { font-family: ui-serif, Georgia, serif; font-size: 30px; margin: 0; }
+  @media (min-width: 640px) { .report-h2 { font-size: 36px; } }
+
+  .ident-card-statement { font-family: ui-serif, Georgia, serif; font-size: 26px; margin: 0; }
+  @media (min-width: 640px) { .ident-card-statement { font-size: 30px; } }
+
+  .body { color: rgba(248,250,252,0.85); white-space: pre-line; margin: 0; }
+
+  .bars { display: flex; flex-direction: column; gap: 14px; }
+  .bar-row { display: flex; flex-direction: column; gap: 6px; }
+  .bar-label { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
+  .bar-label .name { color: rgba(248,250,252,0.9); }
+  .bar-label .num { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar-track { position: relative; height: 10px; background: var(--bar-track); border-radius: 9999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 9999px; background: linear-gradient(90deg, var(--violet) 0%, var(--gold) 100%); transition: width 600ms cubic-bezier(0.22,1,0.36,1); }
+  .bar-tick { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 2px; height: 16px; background: rgba(248,250,252,0.7); border-radius: 1px; }
+
+  .pill-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 18px; }
+  @media (min-width: 640px) { .pill-row { grid-template-columns: 1fr 1fr; } }
+  .pill {
+    background: rgba(15,23,42,0.6); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 14px;
+  }
+  .pill .pill-eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px; margin: 0 0 4px; }
+  .pill.gold .pill-eyebrow { color: var(--gold); }
+  .pill.violet .pill-eyebrow { color: var(--violet-soft); }
+  .pill .pill-body { color: rgba(248,250,252,0.9); margin: 0; font-size: 14px; }
+
+  .viral { font-family: ui-serif, Georgia, serif; font-size: 22px; margin: 0; color: #0F172A; line-height: 1.35; white-space: pre-line; }
+  @media (min-width: 640px) { .viral { font-size: 26px; } }
+
+  /* Father / Mother side-by-side cards */
+  .parent-grid {
+    margin-top: 16px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .parent-card.father {
+    background: rgba(92,122,168,0.06);
+    border: 1px solid rgba(92,122,168,0.3);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .parent-card.mother {
+    background: rgba(199,123,142,0.06);
+    border: 1px solid rgba(199,123,142,0.3);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .parent-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .parent-eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px; }
+  .parent-card.father .parent-eyebrow { color: var(--masc-soft); }
+  .parent-card.mother .parent-eyebrow { color: var(--fem-soft); }
+  .parent-sub { margin: 8px 0 0; font-size: 11px; color: rgba(148,163,184,0.8); }
+  .dot { width: 8px; height: 8px; border-radius: 9999px; display: inline-block; }
+  .dot-masc { background: var(--masc-soft); }
+  .dot-fem { background: var(--fem-soft); }
+
+  /* Donut + flanking percentages inside the influence card */
+  .donut-row {
+    margin-top: 14px;
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center; gap: 16px;
+  }
+  .dr-side { display: flex; flex-direction: column; gap: 4px; }
+  .dr-left { align-items: flex-end; text-align: right; }
+  .dr-right { align-items: flex-start; text-align: left; }
+  .dr-pct {
+    font-size: 26px; font-weight: 600; line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--masc-soft);
+  }
+  .dr-pct.dr-mother { color: var(--fem-soft); }
+  .dr-pct::after { content: "%"; font-size: 16px; opacity: 0.7; margin-left: 1px; }
+  .dr-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+  .dr-donut { display: flex; }
+
+  /* Slider axis labels above the slider */
+  .slider-axis {
+    margin-top: 16px;
+    display: flex; justify-content: space-between;
+    padding: 0 4px 6px;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .axis-father { color: var(--masc-soft); }
+  .axis-mother { color: var(--fem-soft); }
+
+  /* Featured slider card for "Who shaped you more?" */
+  .influence-card {
+    margin-top: 18px;
+    border: 1px solid rgba(214,181,109,0.3);
+    background: rgba(214,181,109,0.06);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  @media (min-width: 640px) { .influence-card { padding: 20px; } }
+  .influence-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .influence-head .title { font-size: 14px; font-weight: 500; color: var(--text); margin: 0; }
+  .influence-head .hint { font-size: 11px; color: var(--gold); margin: 0; }
+
+  .ai-slider {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 28px; margin-top: 8px;
+    background: transparent; cursor: pointer;
+  }
+  .ai-slider:focus { outline: none; }
+  .ai-slider::-webkit-slider-runnable-track {
+    height: 6px; border-radius: 9999px;
+    background: linear-gradient(90deg, var(--masc) 0%, var(--masc) 50%, var(--fem) 50%, var(--fem) 100%);
+  }
+  .ai-slider::-moz-range-track {
+    height: 6px; border-radius: 9999px;
+    background: linear-gradient(90deg, var(--masc) 0%, var(--masc) 50%, var(--fem) 50%, var(--fem) 100%);
+  }
+  .ai-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 22px; height: 22px; border-radius: 9999px;
+    background: #F8FAFC; border: 2px solid var(--gold);
+    margin-top: -8px;
+    box-shadow: 0 4px 12px -2px rgba(2,6,23,0.6);
+    transition: transform 120ms ease;
+  }
+  .ai-slider::-webkit-slider-thumb:hover { transform: scale(1.06); }
+  .ai-slider::-webkit-slider-thumb:active { transform: scale(0.98); }
+  .ai-slider::-moz-range-thumb {
+    width: 22px; height: 22px; border-radius: 9999px;
+    background: #F8FAFC; border: 2px solid var(--gold);
+    box-shadow: 0 4px 12px -2px rgba(2,6,23,0.6);
+  }
+
+  .influence-presets {
+    margin-top: 14px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+  }
+  .preset-btn {
+    cursor: pointer; font-family: inherit;
+    background: rgba(15,23,42,0.6); color: rgba(248,250,252,0.85);
+    border: 1px solid rgba(148,163,184,0.25);
+    border-radius: 10px; padding: 9px 8px;
+    font-size: 13px; font-weight: 500; transition: all 150ms ease;
+  }
+  .preset-btn:hover { border-color: rgba(214,181,109,0.6); }
+  .preset-btn.active { background: var(--gold); color: #0F172A; border-color: var(--gold); }
+
+  .share-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .share-tab {
+    cursor: pointer; border-radius: 9999px; padding: 7px 14px;
+    font-size: 13.5px; font-weight: 500;
+    background: transparent; color: #0F172A;
+    border: 1px solid rgba(15,23,42,0.18); transition: all 150ms ease;
+  }
+  .share-tab:hover { border-color: rgba(15,23,42,0.45); }
+  .share-tab.active { background: #0F172A; color: #F8FAFC; border-color: #0F172A; }
+
+  .feedback-rating { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rating-btn {
+    height: 36px; min-width: 36px; padding: 0 10px;
+    border-radius: 9999px; border: 1px solid rgba(148,163,184,0.3);
+    background: transparent; color: rgba(248,250,252,0.85); font-weight: 600; font-size: 14px;
+    cursor: pointer; transition: all 150ms ease;
+  }
+  .rating-btn:hover { border-color: rgba(214,181,109,0.6); }
+  .rating-btn.selected { background: var(--gold); color: #0F172A; border-color: var(--gold); }
+
+  textarea {
+    width: 100%; background: rgba(15,23,42,0.6); color: var(--text);
+    border: 1px solid rgba(148,163,184,0.25); border-radius: 12px;
+    padding: 12px 14px; font-size: 14px; font-family: inherit; resize: vertical;
+  }
+  textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(214,181,109,0.18); }
+
+  .parent-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .parent-btn {
+    border-radius: 9999px; border: 1px solid rgba(148,163,184,0.3);
+    padding: 7px 14px; background: transparent; color: rgba(248,250,252,0.85);
+    font-size: 13.5px; cursor: pointer; transition: all 150ms ease;
+  }
+  .parent-btn:hover { border-color: rgba(139,92,246,0.6); }
+  .parent-btn.selected { background: var(--violet); color: var(--text); border-color: var(--violet); }
+
+  .field-eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px; color: var(--muted); margin: 0 0 10px; }
+  .footer { text-align: center; color: rgba(148,163,184,0.7); font-size: 12px; margin-top: 64px; }
+
+  .hidden { display: none !important; }
+  .copied { background: #2A8A57 !important; color: white !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Archetypal Imprint</p>
+  <h1 class="h1">The TI-82 for human personality design.</h1>
+  <p class="sub">How nature plays its part in the nurture process — and meet the person that algorithmic math produces.</p>
+
+  <!-- Input -->
+  <section class="card-dark">
+    <h2 class="section-title">Build your Archetypal Imprint</h2>
+    <p class="section-sub">Choose your sign and the two caregivers who shaped you most.</p>
+    <!-- Row 1: zodiac sign full-width -->
+    <div class="field">
+      <label for="core">Your zodiac sign</label>
+      <select id="core"></select>
+    </div>
+
+    <!-- Row 2: Father & Mother side by side -->
+    <div class="parent-grid">
+      <div class="parent-card father">
+        <div class="parent-head"><span class="dot dot-masc"></span><span class="parent-eyebrow">Father</span></div>
+        <select id="father"></select>
+        <p class="parent-sub">masculine caregiver</p>
+      </div>
+      <div class="parent-card mother">
+        <div class="parent-head"><span class="dot dot-fem"></span><span class="parent-eyebrow">Mother</span></div>
+        <select id="mother"></select>
+        <p class="parent-sub">feminine caregiver</p>
+      </div>
+    </div>
+
+    <!-- Row 3: donut + slider + presets -->
+    <div class="influence-card">
+      <div class="influence-head">
+        <p class="title">Who shaped you more?</p>
+        <p class="hint">Slide for an exact mix.</p>
+      </div>
+
+      <!-- Donut + flanking percentages -->
+      <div class="donut-row">
+        <div class="dr-side dr-left">
+          <div class="dr-pct" id="father-pct">50</div>
+          <div class="dr-label">Father</div>
+        </div>
+        <div class="dr-donut">
+          <svg viewBox="0 0 100 100" width="96" height="96" role="img" aria-label="Father / Mother proportions">
+            <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="14"></circle>
+            <circle id="donut-father" cx="50" cy="50" r="38" fill="none" stroke="#5C7AA8" stroke-width="14"
+                    transform="rotate(-90 50 50)" style="transition: stroke-dasharray 250ms cubic-bezier(0.22,1,0.36,1);"></circle>
+            <circle id="donut-mother" cx="50" cy="50" r="38" fill="none" stroke="#C77B8E" stroke-width="14"
+                    transform="rotate(-90 50 50)" style="transition: stroke-dasharray 250ms cubic-bezier(0.22,1,0.36,1), stroke-dashoffset 250ms cubic-bezier(0.22,1,0.36,1);"></circle>
+          </svg>
+        </div>
+        <div class="dr-side dr-right">
+          <div class="dr-pct dr-mother"><span id="mother-pct">50</span></div>
+          <div class="dr-label">Mother</div>
+        </div>
+      </div>
+
+      <!-- Slider — left edge = all Father, right edge = all Mother -->
+      <div class="slider-axis">
+        <span class="axis-label axis-father">← Father</span>
+        <span class="axis-label axis-mother">Mother →</span>
+      </div>
+      <input type="range" id="influence-slider" class="ai-slider" min="0" max="100" step="1" value="50" aria-label="Lean toward father or mother" />
+
+      <div class="influence-presets" id="influence-presets"></div>
+    </div>
+
+    <div class="identity">
+      <p class="ident-eyebrow">Your identity statement</p>
+      <p class="ident-statement">I am <span class="core" id="ident-core">Virgo</span>, raised by <span class="imprint" id="ident-father">Scorpio</span> and <span class="imprint" id="ident-mother">Sagittarius</span>.</p>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" id="generate-btn">Generate My Imprint Report</button>
+      <button class="btn-ghost hidden" id="reset-top-btn">Start over</button>
+    </div>
+  </section>
+
+  <!-- Report -->
+  <section id="report" class="hidden">
+    <header class="report-header">
+      <p class="eyebrow" style="margin-bottom: 12px;">Your report</p>
+      <h2 class="report-h2">Your Archetypal Imprint Report</h2>
+    </header>
+
+    <article class="card-dark">
+      <p class="ident-eyebrow">Identity statement</p>
+      <p class="ident-card-statement" id="report-identity"></p>
+    </article>
+
+    <article class="card-dark">
+      <h3 class="section-title">Nature & nurture</h3>
+      <p class="body" id="report-nvn"></p>
+    </article>
+
+    <article class="card-dark">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+        <h3 class="section-title" style="margin:0;">Trait expression</h3>
+        <p style="margin:0;font-size:11.5px;color:var(--muted);">bar = expressed score · tick = your core sign baseline</p>
+      </div>
+      <div class="bars" id="bars"></div>
+      <div class="pill-row">
+        <div class="pill gold">
+          <p class="pill-eyebrow">Top 3 expressed</p>
+          <p class="pill-body" id="top-3"></p>
+        </div>
+        <div class="pill violet">
+          <p class="pill-eyebrow">Bottom 2 expressed</p>
+          <p class="pill-body" id="bottom-2"></p>
+        </div>
+      </div>
+    </article>
+
+    <div id="report-sections"></div>
+
+    <article class="card-light">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <p class="ident-eyebrow" style="color:#475569;margin:0;">Share your imprint</p>
+        <p style="margin:0;font-size:11.5px;color:#64748B;">Pick a flavor — copy the one that fits.</p>
+      </div>
+      <div class="share-tabs" id="share-tabs"></div>
+      <p class="viral" id="viral-line"></p>
+      <div class="actions" style="margin-top:22px;flex-wrap:wrap;">
+        <button class="btn-primary" id="copy-btn">Copy classic version</button>
+        <button class="btn-pdf" id="pdf-btn">Download PDF report</button>
+        <button class="btn-light" id="reset-btn">Start over</button>
+      </div>
+    </article>
+
+    <article class="card-dark">
+      <h3 class="section-title">How accurate did this feel?</h3>
+      <p class="section-sub">Your feedback helps refine the model over time.</p>
+
+      <div id="feedback-form">
+        <div style="margin-bottom:22px;">
+          <p class="field-eyebrow">Accuracy rating</p>
+          <div class="feedback-rating" id="rating-row"></div>
+        </div>
+
+        <div style="margin-bottom:22px;">
+          <label class="field-eyebrow" for="felt-most-true" style="display:block;">What felt most true?</label>
+          <textarea id="felt-most-true" rows="3" placeholder="A specific line or pattern that resonated…"></textarea>
+        </div>
+
+        <div style="margin-bottom:22px;">
+          <p class="field-eyebrow">Which parent or caregiver influenced you more?</p>
+          <div class="parent-row" id="parent-row"></div>
+        </div>
+
+        <button class="btn-primary" id="submit-feedback" disabled>Submit feedback</button>
+      </div>
+
+      <p id="feedback-thanks" class="body hidden">Thank you — your feedback helps refine the model.</p>
+    </article>
+  </section>
+
+  <p class="footer">Archetypal Imprint · symbolic reflection · v0.1</p>
+</div>
+
+<!-- Hidden offscreen container used to render the PDF template before export -->
+<div id="pdf-template" aria-hidden="true" style="position:fixed;left:-10000px;top:0;width:794px;"></div>
+
+<script>
+"use strict";
+
+// ----- Engine (loaded from /core/browser/core.bundle.js) -----
+if (!window.ArchetypalCore) {
+  document.body.innerHTML = '<pre style="color:#fff;padding:24px;">Engine bundle missing. From the project root: cd core && npm install && npm run bundle</pre>';
+  throw new Error("ArchetypalCore not loaded");
+}
+const {
+  ZODIAC_SIGNS, TRAIT_KEYS, TRAIT_LABELS, TRAIT_MATRIX, INFLUENCE_WEIGHTS,
+  calculateProfile, generateReport, buildPdfHtml,
+} = window.ArchetypalCore;
+// ----- DOM wiring -----
+const $ = (id) => document.getElementById(id);
+const state = {
+  core: "Virgo", father: "Scorpio", mother: "Sagittarius",
+  fatherPct: 50, // 50/50 default
+  rating: null, feltMostTrue: "", parentInfluence: null, submitted: false,
+  activeShareId: "classic",
+};
+
+const PRESETS = [
+  { label: "Mostly father", fatherPct: 70 },
+  { label: "Both equally",  fatherPct: 50 },
+  { label: "Mostly mother", fatherPct: 30 },
+];
+
+function fillSelect(sel, opts) {
+  sel.innerHTML = opts.map(o => `<option value="${o.value}">${o.label}</option>`).join("");
+}
+fillSelect($("core"), ZODIAC_SIGNS.map(s => ({value:s,label:s})));
+fillSelect($("father"), ZODIAC_SIGNS.map(s => ({value:s,label:s})));
+fillSelect($("mother"), ZODIAC_SIGNS.map(s => ({value:s,label:s})));
+$("core").value = state.core;
+$("father").value = state.father;
+$("mother").value = state.mother;
+
+function updateIdentityPreview() {
+  $("ident-core").textContent = state.core;
+  $("ident-father").textContent = state.father;
+  $("ident-mother").textContent = state.mother;
+}
+["core","father","mother"].forEach(id => {
+  $(id).addEventListener("change", (e) => {
+    state[id] = e.target.value;
+    updateIdentityPreview();
+  });
+});
+
+// Donut geometry — must match the SVG markup above
+const DONUT_RADIUS = 38;
+const DONUT_C = 2 * Math.PI * DONUT_RADIUS;
+
+function updateInfluenceUI() {
+  const fp = Math.round(state.fatherPct);
+  const mp = 100 - fp;
+  $("father-pct").textContent = fp;
+  $("mother-pct").textContent = mp;
+
+  // Slider direction is REVERSED: slider value = motherPct
+  // (left edge = 0% Mother = 100% Father, right edge = 100% Mother)
+  $("influence-slider").value = mp;
+
+  // Donut: father arc length + mother arc length
+  const fLen = (fp / 100) * DONUT_C;
+  const mLen = (mp / 100) * DONUT_C;
+  const df = $("donut-father");
+  const dm = $("donut-mother");
+  df.setAttribute("stroke-dasharray", fLen + " " + (DONUT_C - fLen));
+  dm.setAttribute("stroke-dasharray", mLen + " " + (DONUT_C - mLen));
+  dm.setAttribute("stroke-dashoffset", String(-fLen));
+
+  // Active preset highlighting (presets store fatherPct)
+  document.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.classList.toggle("active", Number(btn.dataset.pct) === fp);
+  });
+}
+
+function renderPresets() {
+  const wrap = $("influence-presets");
+  wrap.innerHTML = "";
+  PRESETS.forEach(p => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "preset-btn";
+    b.dataset.pct = String(p.fatherPct);
+    b.textContent = p.label;
+    b.addEventListener("click", () => {
+      state.fatherPct = p.fatherPct;
+      updateInfluenceUI();
+    });
+    wrap.appendChild(b);
+  });
+}
+renderPresets();
+
+$("influence-slider").addEventListener("input", (e) => {
+  // Slider value represents motherPct now (left = Father, right = Mother)
+  state.fatherPct = 100 - Number(e.target.value);
+  updateInfluenceUI();
+});
+
+updateInfluenceUI();
+
+function renderReport() {
+  const profile = calculateProfile({
+    coreSign: state.core, fatherSign: state.father, motherSign: state.mother,
+    fatherWeight: state.fatherPct / 100,
+  });
+  const report = generateReport(profile);
+
+  $("report-identity").textContent = report.identity;
+  $("report-nvn").textContent = report.nvn;
+
+  // Bars
+  const barsHtml = TRAIT_KEYS.map(t => {
+    const score = profile.finalScores[t];
+    const corePct = (TRAIT_MATRIX[state.core][t] / 10) * 100;
+    const pct = (score / 10) * 100;
+    return `
+      <div class="bar-row">
+        <div class="bar-label"><span class="name">${TRAIT_LABELS[t]}</span><span class="num">${score.toFixed(1)}</span></div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${pct}%"></div>
+          <div class="bar-tick" title="Core baseline: ${TRAIT_MATRIX[state.core][t]}" style="left:${corePct}%"></div>
+        </div>
+      </div>`;
+  }).join("");
+  $("bars").innerHTML = barsHtml;
+
+  $("top-3").textContent = profile.topTraits.map(t => TRAIT_LABELS[t]).join(" · ");
+  $("bottom-2").textContent = profile.bottomTraits.map(t => TRAIT_LABELS[t]).join(" · ");
+
+  // Sections
+  $("report-sections").innerHTML = report.sections.map(s => `
+    <article class="card-dark">
+      <h3 class="section-title">${s.title}</h3>
+      <p class="body">${s.body.replace(/</g,"&lt;")}</p>
+    </article>
+  `).join("");
+
+  // store for copy + feedback
+  window.__currentReport = report;
+  window.__currentProfile = profile;
+
+  // Render share variation tabs + active body
+  renderShareTabs();
+
+  $("report").classList.remove("hidden");
+  $("reset-top-btn").classList.remove("hidden");
+  setTimeout(() => $("report").scrollIntoView({behavior:"smooth", block:"start"}), 30);
+}
+
+function renderShareTabs() {
+  const report = window.__currentReport;
+  if (!report) return;
+  const tabsEl = $("share-tabs");
+  tabsEl.innerHTML = "";
+  for (const v of report.shareVariations) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "share-tab" + (v.id === state.activeShareId ? " active" : "");
+    b.textContent = v.label;
+    b.addEventListener("click", () => {
+      state.activeShareId = v.id;
+      renderShareTabs();
+    });
+    tabsEl.appendChild(b);
+  }
+  const active = report.shareVariations.find(v => v.id === state.activeShareId) || report.shareVariations[0];
+  $("viral-line").textContent = active.display;
+  $("copy-btn").textContent = `Copy ${active.label.toLowerCase()} version`;
+}
+
+$("generate-btn").addEventListener("click", renderReport);
+
+function reset() {
+  state.core = "Virgo"; state.father = "Scorpio"; state.mother = "Sagittarius";
+  state.fatherPct = 50;
+  state.activeShareId = "classic";
+  $("core").value = "Virgo"; $("father").value = "Scorpio"; $("mother").value = "Sagittarius";
+  updateInfluenceUI();
+  updateIdentityPreview();
+  $("report").classList.add("hidden");
+  $("reset-top-btn").classList.add("hidden");
+  // reset feedback
+  state.rating = null; state.feltMostTrue = ""; state.parentInfluence = null; state.submitted = false;
+  $("felt-most-true").value = "";
+  $("feedback-form").classList.remove("hidden");
+  $("feedback-thanks").classList.add("hidden");
+  document.querySelectorAll(".rating-btn").forEach(b => b.classList.remove("selected"));
+  document.querySelectorAll(".parent-btn").forEach(b => b.classList.remove("selected"));
+  $("submit-feedback").disabled = true;
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+$("reset-btn").addEventListener("click", reset);
+$("reset-top-btn").addEventListener("click", reset);
+
+// Copy (uses currently selected share variation)
+$("copy-btn").addEventListener("click", async () => {
+  const report = window.__currentReport;
+  if (!report) return;
+  const active = report.shareVariations.find(v => v.id === state.activeShareId) || report.shareVariations[0];
+  const text = active.shareText;
+  try {
+    await navigator.clipboard.writeText(text);
+    const b = $("copy-btn");
+    const orig = b.textContent;
+    b.textContent = "Copied ✓";
+    b.classList.add("copied");
+    setTimeout(() => { b.textContent = orig; b.classList.remove("copied"); }, 1800);
+  } catch(_) {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); document.body.removeChild(ta);
+  }
+});
+
+// Feedback rating row
+const ratingRow = $("rating-row");
+for (let n = 1; n <= 10; n++) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "rating-btn"; b.textContent = String(n);
+  b.addEventListener("click", () => {
+    state.rating = n;
+    document.querySelectorAll(".rating-btn").forEach(x => x.classList.remove("selected"));
+    b.classList.add("selected");
+    $("submit-feedback").disabled = false;
+  });
+  ratingRow.appendChild(b);
+}
+
+// Parent influence row
+const parentOpts = [
+  { v:"father", l:"Father / masculine" },
+  { v:"mother", l:"Mother / feminine" },
+  { v:"both",   l:"Both equally" },
+  { v:"other",  l:"Someone else / mixed" },
+];
+const parentRow = $("parent-row");
+parentOpts.forEach(opt => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "parent-btn"; b.textContent = opt.l;
+  b.addEventListener("click", () => {
+    state.parentInfluence = opt.v;
+    document.querySelectorAll(".parent-btn").forEach(x => x.classList.remove("selected"));
+    b.classList.add("selected");
+  });
+  parentRow.appendChild(b);
+});
+
+$("felt-most-true").addEventListener("input", (e) => { state.feltMostTrue = e.target.value; });
+
+// ----- PDF export -----
+// PDF builder lives in /core/src/buildPdfHtml.ts and is exposed as ArchetypalCore.buildPdfHtml
+
+async function exportPdf() {
+  const btn = $("pdf-btn");
+  if (btn.disabled) return;
+  const profile = window.__currentProfile;
+  const report = window.__currentReport;
+  if (!profile || !report) return;
+  if (typeof window.html2pdf !== "function") {
+    alert("PDF library hasn't loaded yet. Please try again in a moment.");
+    return;
+  }
+
+  const orig = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Preparing PDF…";
+
+  const tpl = $("pdf-template");
+  tpl.innerHTML = window.ArchetypalCore.buildPdfHtml(profile, report);
+  const target = tpl.firstElementChild;
+
+  try {
+    const filename = `Archetypal_Imprint_${profile.input.coreSign}.pdf`;
+    await window.html2pdf().from(target).set({
+      margin: 0,
+      filename: filename,
+      image: { type: "jpeg", quality: 0.95 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: "#FFFFFF" },
+      jsPDF: { unit: "pt", format: "a4", orientation: "portrait" },
+      pagebreak: { mode: ["css", "legacy"] }
+    }).save();
+  } catch (err) {
+    console.error("PDF export failed:", err);
+    alert("Sorry — could not generate the PDF. " + (err && err.message ? err.message : ""));
+  } finally {
+    tpl.innerHTML = "";
+    btn.disabled = false;
+    btn.textContent = orig;
+  }
+}
+
+$("pdf-btn").addEventListener("click", exportPdf);
+
+$("submit-feedback").addEventListener("click", () => {
+  const profile = window.__currentProfile;
+  const payload = {
+    core_sign: state.core, father_sign: state.father, mother_sign: state.mother,
+    father_weight: profile.fatherWeight, mother_weight: profile.motherWeight,
+    trait_scores: profile.finalScores, top_traits: profile.topTraits, bottom_traits: profile.bottomTraits,
+    displacements: profile.displacements,
+    feedback: { accuracy_rating: state.rating, felt_most_true: state.feltMostTrue, reported_parent_influence: state.parentInfluence }
+  };
+  console.log("[Archetypal Imprint] feedback submitted:", payload);
+  state.submitted = true;
+  $("feedback-form").classList.add("hidden");
+  $("feedback-thanks").classList.remove("hidden");
+});
+
+updateIdentityPreview();
+</script>
+</body>
+</html>
